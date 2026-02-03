@@ -3813,6 +3813,9 @@ Activate by holding the key for the character you want to add an accent to, then
     <value>IPA</value>
     <comment>International Phonetic Alphabet</comment>
   </data>
+  <data name="QuickAccent_SelectedLanguage_UnicodeMath" xml:space="preserve">
+    <value>Unicode math</value>
+  </data>
   <data name="QuickAccent_SelectedLanguage_Lithuanian" xml:space="preserve">
     <value>Lithuanian</value>
   </data>

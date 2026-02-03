@@ -31,6 +31,7 @@ namespace PowerAccent.Core
         HU,
         IS,
         IPA,
+        MATH,
         IT,
         KU,
         LT,
@@ -95,6 +96,7 @@ namespace PowerAccent.Core
                     Language.HU => GetDefaultLetterKeyHU(letter), // Hungarian
                     Language.IS => GetDefaultLetterKeyIS(letter), // Iceland
                     Language.IPA => GetDefaultLetterKeyIPA(letter), // IPA (International phonetic alphabet)
+                    Language.MATH => GetDefaultLetterKeyMATH(letter), // Unicode math
                     Language.IT => GetDefaultLetterKeyIT(letter), // Italian
                     Language.KU => GetDefaultLetterKeyKU(letter), // Kurdish
                     Language.LT => GetDefaultLetterKeyLT(letter), // Lithuanian
@@ -152,6 +154,7 @@ namespace PowerAccent.Core
                 .Union(GetDefaultLetterKeyHU(letter))
                 .Union(GetDefaultLetterKeyIS(letter))
                 .Union(GetDefaultLetterKeyIPA(letter))
+                .Union(GetDefaultLetterKeyMATH(letter))
                 .Union(GetDefaultLetterKeyIT(letter))
                 .Union(GetDefaultLetterKeyKU(letter))
                 .Union(GetDefaultLetterKeyLT(letter))
@@ -232,6 +235,51 @@ namespace PowerAccent.Core
                 LetterKey.VK_MULTIPLY_ => new[] { "×", "⋅" },
                 LetterKey.VK_PLUS => new[] { "≤", "≥", "≠", "≈", "≙", "⊕", "⊗", "±", "≅", "≡", "₊", "⁺" },
                 LetterKey.VK_BACKSLASH => new[] { "`", "~" },
+                _ => Array.Empty<string>(),
+            };
+        }
+
+        // Unicode math
+        private static string[] GetDefaultLetterKeyMATH(LetterKey letter)
+        {
+            return letter switch
+            {
+                LetterKey.VK_0 => new[] { "𝟎" },
+                LetterKey.VK_1 => new[] { "𝟏" },
+                LetterKey.VK_2 => new[] { "𝟐" },
+                LetterKey.VK_3 => new[] { "𝟑" },
+                LetterKey.VK_4 => new[] { "𝟒" },
+                LetterKey.VK_5 => new[] { "𝟓" },
+                LetterKey.VK_6 => new[] { "𝟔" },
+                LetterKey.VK_7 => new[] { "𝟕" },
+                LetterKey.VK_8 => new[] { "𝟖" },
+                LetterKey.VK_9 => new[] { "𝟗" },
+                LetterKey.VK_A => new[] { "𝐀", "𝐴" },
+                LetterKey.VK_B => new[] { "𝐁", "𝐵" },
+                LetterKey.VK_C => new[] { "𝐂", "𝐶" },
+                LetterKey.VK_D => new[] { "𝐃", "𝐷" },
+                LetterKey.VK_E => new[] { "𝐄", "𝐸" },
+                LetterKey.VK_F => new[] { "𝐅", "𝐹" },
+                LetterKey.VK_G => new[] { "𝐆", "𝐺" },
+                LetterKey.VK_H => new[] { "𝐇", "𝐻" },
+                LetterKey.VK_I => new[] { "𝐈", "𝐼" },
+                LetterKey.VK_J => new[] { "𝐉", "𝐽" },
+                LetterKey.VK_K => new[] { "𝐊", "𝐾" },
+                LetterKey.VK_L => new[] { "𝐋", "𝐿" },
+                LetterKey.VK_M => new[] { "𝐌", "𝑀" },
+                LetterKey.VK_N => new[] { "𝐍", "𝑁" },
+                LetterKey.VK_O => new[] { "𝐎", "𝑂" },
+                LetterKey.VK_P => new[] { "𝐏", "𝑃" },
+                LetterKey.VK_Q => new[] { "𝐐", "𝑄" },
+                LetterKey.VK_R => new[] { "𝐑", "𝑅" },
+                LetterKey.VK_S => new[] { "𝐒", "𝑆" },
+                LetterKey.VK_T => new[] { "𝐓", "𝑇" },
+                LetterKey.VK_U => new[] { "𝐔", "𝑈" },
+                LetterKey.VK_V => new[] { "𝐕", "𝑉" },
+                LetterKey.VK_W => new[] { "𝐖", "𝑊" },
+                LetterKey.VK_X => new[] { "𝐗", "𝑋" },
+                LetterKey.VK_Y => new[] { "𝐘", "𝑌" },
+                LetterKey.VK_Z => new[] { "𝐙", "𝑍" },
                 _ => Array.Empty<string>(),
             };
         }
